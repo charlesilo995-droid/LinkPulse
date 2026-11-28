@@ -1,0 +1,4 @@
+mkdir linkpulse
+cd linkpulse
+npx create-next-app@latest . --typescript --tailwind --eslint --app --src-dir
+npm install @supabase/supabase-js @supabase/ssr cheerio lucide-react
