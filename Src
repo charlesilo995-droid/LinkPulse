@@ -1,0 +1,32 @@
+linkpulse/
+├── .env.local                        # Supabase URL, Anon Key, Service Role Key, Cron Secret
+├── src/
+│   ├── app/
+│   │   ├── layout.tsx                # Root layout & global fonts/styles
+│   │   ├── page.tsx                  # Landing page + quick free link scanner test
+│   │   ├── login/
+│   │   │   └── page.tsx              # Sign up / Login page (Supabase Auth)
+│   │   ├── dashboard/
+│   │   │   ├── page.tsx              # Main creator dashboard (Health score, link table)
+│   │   │   └── [hubId]/
+│   │   │       └── page.tsx          # Detailed view for a specific bio page / link group
+│   │   └── api/
+│   │       ├── extract/
+│   │       │   └── route.ts          # POST: Scrapes outbound links from a bio URL
+│   │       ├── scan/
+│   │       │   └── route.ts          # POST: Checks HTTP status, redirects & out-of-stock text
+│   │       └── cron/
+│   │           └── route.ts          # GET: Scheduled daily background scan for all users
+│   ├── components/
+│   │   ├── Navbar.tsx                # Top navigation & user profile menu
+│   │   ├── AddHubModal.tsx           # Form to paste a Linktree/bio URL or custom links
+│   │   ├── HealthScoreCard.tsx       # Visual percentage score & broken link summary
+│   │   └── LinkTable.tsx             # Table showing URL, status badge, latency & last checked
+│   ├── lib/
+│   │   ├── supabase/
+│   │   │   ├── client.ts             # Browser Supabase client
+│   │   │   ├── server.ts             # Server Component & API Route Supabase client
+│   │   │   └── admin.ts              # Service-role client for background cron jobs
+│   │   └── scanner.ts                # Core link extraction & health-check logic
+│   └── types/
+│       └── database.ts               # TypeScript interfaces matching your Supabase tables
